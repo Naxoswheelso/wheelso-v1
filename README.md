@@ -55,6 +55,6 @@ wheelso/
 ## Σημειώσεις για development
 
 - Δεν χρειάζεται build process — απλά static files
-- Δουλεύει χωρίς internet (εκτός από Google Fonts που φορτώνουν online)
+- Δουλεύει χωρίς internet — οι γραμματοσειρές (Manrope, Bricolage Grotesque) σερβίρονται από `assets/fonts/` (όχι από την Google, για GDPR)
 - Όλο το CSS χρησιμοποιεί CSS variables — εύκολο rebrand
 - Το JavaScript είναι vanilla (καμία βιβλιοθήκη)
