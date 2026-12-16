@@ -59,6 +59,24 @@ function fbqTrack(name, params) {
   try { if (window.fbq) window.fbq('track', name, params || {}); } catch (_) {}
 }
 
+// Meta advertising consent for the server-side Conversions API, read at booking time from the
+// CookieYes cookie with the same rule meta-pixel.js uses ("advertisement:yes"). Without it the
+// booking says consent:false and the backend sends Meta nothing. The Pixel's _fbp/_fbc cookies
+// are attached only with consent. Never part of the price.
+function readMetaConsent() {
+  const cookie = (name) => {
+    const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+    return m ? decodeURIComponent(m[1]) : null;
+  };
+  try {
+    const consent = /(?:^|,)advertisement:yes(?:,|$)/.test(cookie('cookieyes-consent') || '');
+    if (!consent) return { meta_ad_consent: false, meta_fbp: null, meta_fbc: null };
+    return { meta_ad_consent: true, meta_fbp: cookie('_fbp'), meta_fbc: cookie('_fbc') };
+  } catch (_) {
+    return { meta_ad_consent: false, meta_fbp: null, meta_fbc: null };
+  }
+}
+
 // Read client_id + session_id from GA so they're ready to attach to the booking.
 // Best-effort: if gtag isn't ready or analytics consent is denied, they stay null
 // and the backend simply skips the server-side purchase event (no error).
@@ -1902,7 +1920,8 @@ function buildBookingPayload(formObj, afterHoursFee = 0) {
     extras_json: extrasArr,
     ga_client_id: gaClientId,
     ga_session_id: gaSessionId,
-    ga_page_location: (function () { try { return sessionStorage.getItem('wls_landing'); } catch (_) { return null; } })() || location.href
+    ga_page_location: (function () { try { return sessionStorage.getItem('wls_landing'); } catch (_) { return null; } })() || location.href,
+    ...readMetaConsent()
   };
 }
 
