@@ -24,3 +24,53 @@
     # the production cutover on wheelso.gr. Including subdomains is safe because
     # the Netlify test URL is a flat subdomain itself.
     Strict-Transport-Security = "max-age=15552000; includeSubDomains"
+
+# ---- Voucher page: must stay reachable (linked from my-booking.html and the
+# backend confirmation email), but it is a per-booking page, never a search result.
+[[headers]]
+  for = "/emails/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# ---- Internal / legacy files that live in the repo but must not be served.
+# Netlify publishes the repo root, so without these rules they answer 200.
+# force = true is required because the files exist; the target path does not,
+# so Netlify answers with its standard 404 page.
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/__not-found__"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/__not-found__"
+  status = 404
+  force = true
+
+# Legacy checkout (the live flow is search.html + search.js)
+[[redirects]]
+  from = "/checkout.html"
+  to = "/__not-found__"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/checkout.js"
+  to = "/__not-found__"
+  status = 404
+  force = true
+
+# Old copies of the legal pages (stale terms must not be read by search or AI crawlers)
+[[redirects]]
+  from = "/legal-backup-2026-05-20/*"
+  to = "/__not-found__"
+  status = 404
+  force = true
+
+# Design mockup only; the real email is rendered by the backend
+[[redirects]]
+  from = "/emails/confirmation-email-mockup.html"
+  to = "/__not-found__"
+  status = 404
+  force = true
