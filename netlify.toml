@@ -74,3 +74,10 @@
   to = "/__not-found__"
   status = 404
   force = true
+
+# Old-site URLs (/en/contact/, /en/leasing/..., /en/weflex/, /en/ournews/...) still appear in search
+# results and returned 404. Send them to the home page.
+[[redirects]]
+  from = "/en/*"
+  to = "/"
+  status = 301
