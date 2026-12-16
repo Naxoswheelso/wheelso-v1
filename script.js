@@ -117,10 +117,6 @@ async function loadStationsFromAPI() {
     // Fallback: restore hardcoded options
     console.warn('[Wheelso] Could not load stations, using fallback:', err.message);
     const fallback = `
-      <optgroup label="Athens · Αθήνα">
-        <option value="ath-airport">Athens Airport (ATH)</option>
-        <option value="ath-downtown">Athens Downtown — Syngrou Ave. 22</option>
-      </optgroup>
       <optgroup label="Mykonos · Μύκονος">
         <option value="myk-airport">Mykonos Airport (JMK)</option>
         <option value="myk-port">Mykonos Port (Tourlos)</option>
