@@ -24,7 +24,4 @@ Disallow: /emails/
 Disallow: /legal-backup-*/
 Disallow: /nav-backup-*/
 
-# Block crawl of asset query strings
-Disallow: /*?*
-
 Sitemap: https://wheelso.gr/sitemap.xml
