@@ -1289,6 +1289,7 @@ async function isSelectedCarStillAvailable(carCode) {
         : frontendValueToStationCode(searchCtx.pickup),
       pickup_datetime: `${searchCtx.from}T${searchCtx.fromTime}:00`,
       return_datetime: `${searchCtx.to}T${searchCtx.toTime}:00`,
+      recheck: true, // same customer, same search: the admin's search totals skip it
     });
     const cars = Array.isArray(result) ? result : (result.cars || []);
     return cars.some(c => (c.code || c.car_code) === carCode);
