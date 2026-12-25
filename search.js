@@ -1922,6 +1922,7 @@ function buildBookingPayload(formObj, afterHoursFee = 0) {
     ga_client_id: gaClientId,
     ga_session_id: gaSessionId,
     ga_page_location: (function () { try { return sessionStorage.getItem('wls_landing'); } catch (_) { return null; } })() || location.href,
+    chatgpt_ad: window.wheelsoPaidAd?.() || null,
     ...readMetaConsent()
   };
 }
